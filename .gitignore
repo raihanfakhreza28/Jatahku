@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Android signing keys
+keystore/
+*.jks
+*.keystore
+
+# Local FreePi and development tools
+.freepi/
+.toolchain/
+.preview/
+
+# Logs
+npm-debug.log*

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f2f5f1">
+  <meta name="color-scheme" content="light dark">
+  <title>Jatahku — Saldo Uang &amp; Tabungan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%230fa96c'/%3E%3Cpath d='M13 18.5A3.5 3.5 0 0 1 16.5 15h14a3.5 3.5 0 0 1 3.5 3.5v10A3.5 3.5 0 0 1 30.5 32h-14A3.5 3.5 0 0 1 13 28.5z' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3Ccircle cx='30.5' cy='23.5' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="views.css">
+</head>
+<body>
+
+<!-- ===== Ikon (SVG sprite) ===== -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.7 12 3.6l8.5 7.1"/><path d="M5.4 9.4V19a1.6 1.6 0 0 0 1.6 1.6h3.2v-5.4h3.6v5.4H17a1.6 1.6 0 0 0 1.6-1.6V9.4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h6M15.5 7H20M4 12h1.5M11 12h9M4 17h10M19 17h1"/><circle cx="12.7" cy="7" r="2.1"/><circle cx="8.2" cy="12" r="2.1"/><circle cx="16.5" cy="17" r="2.1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2M12 19.4v2M4.9 4.9 6.3 6.3M17.7 17.7l1.4 1.4M2.6 12h2M19.4 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.8A8.7 8.7 0 0 1 9.2 3.7a.5.5 0 0 0-.6-.6A9 9 0 1 0 20.9 15.4a.5.5 0 0 0-.6-.6z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.4 7.6A2.2 2.2 0 0 1 5.6 5.4h11.2a2.2 2.2 0 0 1 2.2 2.2v.9"/><path d="M3.4 7.6V17a2.2 2.2 0 0 0 2.2 2.2h13.2A2.1 2.1 0 0 0 20.9 17v-5.4a2.1 2.1 0 0 0-2.1-2.1H5.6a2.2 2.2 0 0 1-2.2-1.9z"/><circle cx="16.6" cy="14.3" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.2 7h15.6M9.3 7V4.4h5.4V7M6.2 7l.9 12.1a1.5 1.5 0 0 0 1.5 1.4h6.8a1.5 1.5 0 0 0 1.5-1.4L17.8 7M10.1 11v5.4M13.9 11v5.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.8 5.2 8 12l6.8 6.8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.2 5.2 16 12l-6.8 6.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M6.7 8.4c-2.1 0-3.7 1.6-3.7 3.6s1.6 3.6 3.7 3.6c3.1 0 4.6-7.2 7.6-7.2 2.1 0 3.7 1.6 3.7 3.6s-1.6 3.6-3.7 3.6c-3 0-4.5-7.2-7.6-7.2z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 4.8 4.8 1.8-4.8 1.8L11 16.8l-1.8-4.8L4.4 10.2l4.8-1.8z"/><path d="M18.6 14.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="15.6" rx="3"/><path d="M8.2 3v4M15.8 3v4M3.4 10h17.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.9h.01"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4.2 8.7"/><path d="M4.2 4.4v4.3h4.3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 16.5l5.2-5.4 3.6 3.4L20 7.2"/><path d="M15.4 7.2H20v4.6"/></symbol>
+  <symbol id="i-empty" viewBox="0 0 24 24"><path d="M4.5 8.5 12 4l7.5 4.5v7L12 20l-7.5-4.5z"/><path d="M4.5 8.5 12 13l7.5-4.5M12 13v7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.3 16.4V11a5.7 5.7 0 0 1 11.4 0v5.4l1.6 2.1H4.7z"/><path d="M10 20.3a2.1 2.1 0 0 0 4 0"/><path d="M12 2.8v2.5"/></symbol>
+</svg>
+
+<!-- ===== ANIMASI PEMBUKA ===== -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <div class="wallet">
+      <div class="wallet-back"></div>
+      <div class="bill bill-1"><span>Rp</span></div>
+      <div class="bill bill-2"><span>Rp</span></div>
+      <div class="bill bill-3"><span>Rp</span></div>
+      <div class="wallet-slot"></div>
+      <div class="wallet-front">
+        <div class="wallet-fold"></div>
+        <div class="wallet-clasp"><i></i></div>
+      </div>
+      <div class="coin"><span>Rp</span></div>
+      <span class="spark spark-1"></span>
+      <span class="spark spark-2"></span>
+    </div>
+  </div>
+  <div class="intro-brand">
+    <div class="intro-name">Jatahku</div>
+    <div class="intro-tag">Saldo uang &amp; tabungan</div>
+  </div>
+</div>
+
+<!-- ===== ONBOARDING ===== -->
+<div id="onboarding" class="onboarding">
+  <div class="ob-inner">
+    <div class="ob-top">
+      <button class="icon-btn ob-back" id="obBack" aria-label="Kembali" hidden>
+        <svg class="ic"><use href="#i-back"/></svg>
+      </button>
+      <div class="ob-dots" id="obDots" aria-hidden="true"><i class="on"></i><i></i></div>
+      <span class="ob-spacer"></span>
+    </div>
+    <div id="obStep" class="ob-step"></div>
+  </div>
+</div>
+
+<!-- ===== APLIKASI UTAMA ===== -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c78e"/><stop offset="1" stop-color="#0b8f7d"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M13 18.5a3.5 3.5 0 0 1 3.5-3.5h13a3.5 3.5 0 0 1 3.5 3.5v.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M13 18.5A3.5 3.5 0 0 1 16.5 15h14a3.5 3.5 0 0 1 3.5 3.5v10A3.5 3.5 0 0 1 30.5 32h-14A3.5 3.5 0 0 1 13 28.5z" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="30.5" cy="23.5" r="2.2" fill="#fff"/></svg>
+      </span>
+      <div class="brand-text">
+        <div class="brand-name">Jatahku</div>
+        <div class="brand-tag" id="topSub">Saldo uang &amp; tabungan</div>
+      </div>
+    </div>
+    <button class="icon-btn theme-btn" id="themeToggle" aria-label="Ganti tema terang atau gelap">
+      <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+      <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+    </button>
+  </header>
+
+  <main class="content">
+    <!-- BERANDA -->
+    <section class="view active" id="view-home" data-view="home">
+      <div class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-head">
+          <span class="hero-label">Saldo tersedia</span>
+          <span class="hero-chip" id="heroDay">Hari ke-1</span>
+        </div>
+        <div class="hero-amount"><span class="hero-cur">Rp</span><span id="heroBalance">0</span></div>
+        <div class="hero-sub" id="heroSub">Sudah termasuk jatah hari ini</div>
+
+        <div class="hero-target" id="heroTarget">
+          <div class="ht-row"><span id="heroTargetLabel">Target Rp 0</span><span id="heroTargetPct">0%</span></div>
+          <div class="bar"><i id="heroBar"></i></div>
+          <div class="ht-foot" id="heroTargetFoot">—</div>
+        </div>
+        <div class="hero-unlimited" id="heroUnlimited" hidden>
+          <svg class="ic"><use href="#i-infinity"/></svg>
+          <span>Tanpa batas — terus terkumpul tiap hari</span>
+        </div>
+      </div>
+
+      <div class="card today">
+        <div class="today-head">
+          <div class="row-center">
+            <span class="tile"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <div>
+              <div class="card-title">Hari ini</div>
+              <div class="muted tiny" id="todayDate">—</div>
+            </div>
+          </div>
+          <span class="status-pill" id="todayStatus">Belum dipakai</span>
+        </div>
+        <div class="bd">
+          <div class="bd-row"><span>Total diisi</span><b class="pos" id="bdDaily">Rp 0</b></div>
+          <div class="bd-row"><span>Total terpakai</span><b class="neg" id="bdSaved">Rp 0</b></div>
+          <div class="bd-row"><span>Terpakai hari ini</span><b class="neg" id="bdSpent">Rp 0</b></div>
+        </div>
+        <button class="btn primary btn-spend" id="btnSpend">
+          <svg class="ic"><use href="#i-wallet"/></svg>
+          <span id="btnSpendLabel">Pakai Uang</span>
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Total diisi</span><b class="stat-val" id="statIn">Rp 0</b></div>
+        <div class="stat"><span class="stat-label">Total terpakai</span><b class="stat-val" id="statOut">Rp 0</b></div>
+        <div class="stat"><span class="stat-label">Catatan</span><b class="stat-val" id="statHemat">0 catatan</b></div>
+      </div>
+
+      <div class="section-head">
+        <h3>Riwayat terakhir</h3>
+        <button class="link-btn" id="seeAll">Lihat semua</button>
+      </div>
+      <div class="list-card" id="recentList"></div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="view" id="view-history" data-view="history">
+      <div class="page-head">
+        <h2>Riwayat</h2>
+        <p class="muted" id="historySummary">Belum ada pengeluaran</p>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="view" id="view-settings" data-view="settings">
+      <div class="page-head">
+        <h2>Atur</h2>
+        <p class="muted">Sesuaikan saldo, target, dan tampilan.</p>
+      </div>
+
+      <div class="group-label">Saldo &amp; target</div>
+      <div class="card rows-card">
+        <button class="set-row" id="setDaily">
+          <span class="tile"><svg class="ic"><use href="#i-wallet"/></svg></span>
+          <span class="set-text"><span class="set-title">Saldo uang</span><span class="set-sub" id="setDailySub">Ketuk untuk mengubah saldo</span></span>
+          <span class="set-val" id="setDailyVal">Rp 0</span>
+          <svg class="ic chev"><use href="#i-right"/></svg>
+        </button>
+        <button class="set-row" id="setTarget">
+          <span class="tile amber"><svg class="ic"><use href="#i-target"/></svg></span>
+          <span class="set-text"><span class="set-title">Target menabung</span><span class="set-sub" id="setTargetSub">—</span></span>
+          <span class="set-val" id="setTargetVal">—</span>
+          <svg class="ic chev"><use href="#i-right"/></svg>
+        </button>
+      </div>
+
+      <div class="group-label">Pengingat</div>
+      <div class="card rows-card">
+        <button class="set-row" id="setReminder">
+          <span class="tile"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <span class="set-text"><span class="set-title">Pengingat harian</span><span class="set-sub" id="setReminderSub">Ketuk untuk mengatur jam pengingat</span></span>
+          <span class="set-val" id="setReminderVal">Nonaktif</span>
+          <svg class="ic chev"><use href="#i-right"/></svg>
+        </button>
+      </div>
+
+      <div class="group-label">Tampilan</div>
+      <div class="card">
+        <div class="seg" id="themeSeg" role="radiogroup" aria-label="Tema tampilan">
+          <button class="seg-btn" data-theme="system" role="radio">Sistem</button>
+          <button class="seg-btn" data-theme="light" role="radio">Terang</button>
+          <button class="seg-btn" data-theme="dark" role="radio">Gelap</button>
+        </div>
+      </div>
+
+      <div class="card note-card">
+        <span class="tile"><svg class="ic"><use href="#i-info"/></svg></span>
+        <div>
+          <b>Cara kerja</b>
+          <p>Saldo hanya berkurang saat kamu mencatat pengeluaran — tidak pernah bertambah otomatis. Kalau ada uang masuk, ubah lewat menu "Saldo uang" di atas.</p>
+        </div>
+      </div>
+
+      <button class="btn ghost-danger" id="resetBtn"><svg class="ic"><use href="#i-reset"/></svg>Reset semua data</button>
+      <p class="version">Jatahku v1.4</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Navigasi utama">
+    <span class="tab-ind" id="tabInd"></span>
+    <button class="tab active" data-tab="home" role="tab" aria-selected="true">
+      <svg class="ic"><use href="#i-home"/></svg><span>Beranda</span>
+    </button>
+    <button class="tab" data-tab="history" role="tab" aria-selected="false">
+      <svg class="ic"><use href="#i-history"/></svg><span>Riwayat</span>
+    </button>
+    <button class="tab" data-tab="settings" role="tab" aria-selected="false">
+      <svg class="ic"><use href="#i-settings"/></svg><span>Atur</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ===== BOTTOM SHEET ===== -->
+<div class="sheet-root" id="sheetRoot" aria-hidden="true">
+  <div class="sheet-backdrop" data-close="1"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-root" id="modalRoot" aria-hidden="true">
+  <div class="modal-backdrop" data-mclose="1"></div>
+  <div class="modal" id="modal" role="alertdialog" aria-modal="true"></div>
+</div>
+
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>

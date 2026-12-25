@@ -1,0 +1,22 @@
+{
+  "appId": "com.jatahku.app",
+  "appName": "Jatahku",
+  "webDir": "www",
+  "backgroundColor": "#f1f5f2",
+  "android": {
+    "backgroundColor": "#f1f5f2",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#f1f5f2"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_jatahku",
+      "iconColor": "#0FA96C"
+    }
+  }
+}
